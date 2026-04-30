@@ -1,0 +1,250 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 中国风基调：仿宣纸+水墨晕染 */
+body {
+    background: #ece5d8;  /* 仿古宣纸色 */
+    font-family: 'Georgia', 'Times New Roman', '宋体', 'SimSun', 'Noto Serif SC', serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* 水墨晕染效果（伪元素） */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(100,70,40,0.05) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(254,248,235,0.9);  /* 半透糯米纸色 */
+    border-radius: 48px 24px 56px 24px;   /* 仿古书角圆润感 */
+    padding: 40px 35px;
+    box-shadow: 0 20px 35px rgba(60,40,20,0.15), inset 0 0 0 1px rgba(255,245,215,0.8);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(1px);
+}
+
+/* 中式印章装饰 */
+.chinese-seal {
+    position: absolute;
+    top: -15px;
+    right: 30px;
+    font-size: 56px;
+    color: #b26b3a;
+    opacity: 0.2;
+    font-family: "KaiTi", serif;
+    transform: rotate(12deg);
+    user-select: none;
+    z-index: 0;
+}
+
+/* 题头区域 */
+.top-scroll {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #5e3a22;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #7a4d2e, #5e3a22);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.05);
+}
+
+/* 中式分割线 */
+.divider {
+    width: 80px;
+    height: 2px;
+    background: #c9aa7b;
+    margin: 12px auto;
+    position: relative;
+}
+
+
+.sub-description {
+    font-size: 15px;
+    color: #6f543a;
+    line-height: 1.85;
+    font-style: normal;
+    margin-top: 16px;
+    text-align: center;
+}
+
+/* 输入区 */
+.input-area {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 30px 0 20px;
+}
+
+.input-area input {
+    width: 200px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: 1px solid #cfbc9c;
+    background: #fffef7;
+    border-radius: 40px;
+    outline: none;
+    font-family: inherit;
+    text-align: center;
+    transition: 0.2s;
+}
+.input-area input:focus {
+    border-color: #b68245;
+    box-shadow: 0 0 0 2px rgba(182,130,69,0.2);
+}
+
+/* 中式按钮 */
+.chinese-btn {
+    background: #9b7a54;
+    border: none;
+    padding: 8px 28px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #fef3e4;
+    border-radius: 40px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.chinese-btn:hover {
+    background: #7c5e3e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(100,60,20,0.15);
+}
+
+/* 匹配结果区域 */
+.result-area {
+    margin-top: 30px;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 18px;
+}
+.ornament-left, .ornament-right {
+    font-size: 18px;
+    color: #be8a5a;
+}
+.result-title, .customize-title {
+    font-size: 20px;
+    color: #6e4c2e;
+    font-weight: 500;
+    background: #fcf6ea;
+    padding: 4px 18px;
+    border-radius: 40px;
+    letter-spacing: 2px;
+}
+
+.wadang-card {
+    background: #fdf7ed;
+    border-radius: 48px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    border: 1px solid #e5d5bc;
+}
+
+.img-circle {
+    display: inline-block;
+    border-radius: 50%;
+    background: #f3ecd9;
+    padding: 12px;
+    margin: 8px 0;
+}
+.wadang-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+}
+
+.wadang-info h3 {
+    font-size: 20px;
+    color: #8a5a3a;
+    margin: 12px 0 8px;
+}
+.wadang-info p {
+    font-size: 14px;
+    color: #836e52;
+}
+
+/* 定制区 */
+.customize-area {
+    margin-top: 48px;
+    text-align: center;
+}
+.input-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+.input-group input {
+    width: 160px;
+    padding: 8px 12px;
+    background: #fffef7;
+    border: 1px solid #cfbc9c;
+    border-radius: 40px;
+    text-align: center;
+    font-family: inherit;
+}
+.btn-small {
+    padding: 6px 20px;
+}
+.canvas-wrapper {
+    margin: 20px 0 20px;
+}
+canvas {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    border: 1px solid #ddceb2;
+    background: #fbf2e2;
+}
+.download-btn {
+    margin-top: 8px;
+    background: #7c694b;
+}
+
+/* 响应式 */
+@media (max-width: 550px) {
+    .container {
+        padding: 28px 20px;
+    }
+    .main-title {
+        font-size: 26px;
+    }
+    .input-area input {
+        width: 150px;
+    }
+}

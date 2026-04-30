@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瓦当·屋檐上的艺术</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+       
+
+        <!-- 顶部：题头区域 -->
+        <div class="top-scroll">
+            <h1 class="main-title">走近屋檐上的艺术：瓦当</h1>
+            <div class="divider"></div>
+            <p class="sub-description">
+                瓦当，俗称瓦头。是古代中国建筑屋檐最前端的一片筒瓦，<br>
+                用以保护木质椽头免受风雨侵蚀，亦为匠人留下方寸天地。<br>
+                秦汉之云纹、四神，魏晋之莲花、兽面，刻印着千年的祈愿与审美。
+            </p>
+        </div>
+
+        <!-- 输入区：右侧有中式按钮 -->
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="如：荷花、鹿、龙、牡丹" value="荷花">
+            <button class="chinese-btn" onclick="matchWadang()">寻瓦</button>
+        </div>
+
+        <!-- 匹配结果展示区 -->
+        <div id="resultArea" class="result-area" style="display:none;">
+            <div class="result-header">
+                <span class="ornament-left">✦</span>
+                <span class="result-title">古人眼中的 <span id="matchedKeyword"></span></span>
+                <span class="ornament-right">✦</span>
+            </div>
+            <div class="wadang-card">
+                <div class="img-circle">
+                    <img id="matchedImage" src="" alt="瓦当">
+                </div>
+                <div class="wadang-info">
+                    <h3 id="matchedName"></h3>
+                    <p id="matchedDesc"></p>
+                </div>
+            </div>
+            <button class="customize-btn chinese-btn" onclick="showCustomize()">定制瓦当</button>
+        </div>
+
+        <!-- 定制区 -->
+        <div id="customizeArea" class="customize-area" style="display:none;">
+            <div class="result-header">
+                <span class="ornament-left">☯</span>
+                <span class="customize-title">手作·文字瓦当</span>
+                <span class="ornament-right">☯</span>
+            </div>
+            <div class="input-group">
+                <input type="text" id="customText" placeholder="刻字（如：荷花、福、寿）" value="荷花">
+                <button class="chinese-btn small" onclick="generateCustomWadang()">镌刻</button>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="wadangCanvas" width="300" height="300"></canvas>
+            </div>
+            <button class="download-btn chinese-btn" onclick="downloadWadang()">存图</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
